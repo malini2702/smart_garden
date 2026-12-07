@@ -12,6 +12,7 @@ class CurrentWeatherModel extends CurrentWeather {
     required super.description,
     required super.humidityPercent,
     required super.observedAt,
+    super.isNight,
   });
 
   factory CurrentWeatherModel.fromOpenWeatherJson(Map<String, Object?> json) {
@@ -28,6 +29,9 @@ class CurrentWeatherModel extends CurrentWeather {
       observedAt: DateTime.fromMillisecondsSinceEpoch(
         (json['dt']! as num).toInt() * 1000,
       ),
+      // OpenWeatherMap icon codes end in "d" or "n" (e.g. "01n"), worked out
+      // from that location's own sunrise/sunset.
+      isNight: (weather['icon'] as String? ?? '').endsWith('n'),
     );
   }
 
@@ -38,6 +42,7 @@ class CurrentWeatherModel extends CurrentWeather {
         'description': description,
         'humidityPercent': humidityPercent,
         'observedAt': observedAt.toIso8601String(),
+        'isNight': isNight,
       };
 
   factory CurrentWeatherModel.fromCacheJson(Map<String, Object?> json) {
@@ -48,6 +53,7 @@ class CurrentWeatherModel extends CurrentWeather {
       description: json['description']! as String,
       humidityPercent: (json['humidityPercent']! as num).toInt(),
       observedAt: DateTime.parse(json['observedAt']! as String),
+      isNight: json['isNight'] as bool? ?? false,
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/constants/scan_frame.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/widgets/app_loading_indicator.dart';
 import '../../../../core/widgets/error_state_widget.dart';
@@ -36,8 +37,15 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         setState(() => _errorMessage = 'No camera was found on this device.');
         return;
       }
+      // Some devices (the Android emulator among them) list the front camera
+      // first; plant scans need the back one, and a front camera's mirrored
+      // preview would also no longer line up with the scan frame.
+      final camera = cameras.firstWhere(
+        (c) => c.lensDirection == CameraLensDirection.back,
+        orElse: () => cameras.first,
+      );
       final controller = CameraController(
-        cameras.first,
+        camera,
         ResolutionPreset.high,
         enableAudio: false,
       );
@@ -146,7 +154,32 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     return Stack(
       fit: StackFit.expand,
       children: [
-        CameraPreview(controller),
+        // Centred (loose constraints) so CameraPreview keeps the camera's
+        // true aspect ratio instead of being stretched to the screen — the
+        // frame overlay maps to the captured photo only if nothing distorts it.
+        Center(
+          child: Stack(
+            children: [
+              CameraPreview(controller),
+              const Positioned.fill(
+                child: CustomPaint(painter: _ScanFramePainter()),
+              ),
+            ],
+          ),
+        ),
+        Positioned(
+          left: AppSpacing.lg,
+          right: AppSpacing.lg,
+          top: MediaQuery.paddingOf(context).top + kToolbarHeight,
+          child: Text(
+            'Fit one leaf inside the square — only this area is analysed',
+            textAlign: TextAlign.center,
+            style: Theme.of(context)
+                .textTheme
+                .bodyLarge
+                ?.copyWith(color: Colors.white),
+          ),
+        ),
         Positioned(
           left: 0,
           right: 0,
@@ -193,4 +226,39 @@ class _CaptureButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Dims everything outside the [ScanFrame] square and outlines it, so the
+/// user sees exactly the region the photo will be cropped to.
+class _ScanFramePainter extends CustomPainter {
+  const _ScanFramePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final side = size.shortestSide * ScanFrame.sideFraction;
+    // Square corners on purpose: the stored crop is a plain square, and a
+    // rounded outline would hide part of what gets analysed.
+    final frame = Rect.fromCenter(
+      center: size.center(Offset.zero),
+      width: side,
+      height: side,
+    );
+    canvas.drawPath(
+      Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRect(Offset.zero & size)
+        ..addRect(frame),
+      Paint()..color = Colors.black54,
+    );
+    canvas.drawRect(
+      frame,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ScanFramePainter oldDelegate) => false;
 }

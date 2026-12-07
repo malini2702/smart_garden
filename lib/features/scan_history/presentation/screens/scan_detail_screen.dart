@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -163,16 +164,6 @@ class _ScanDetailScreenState extends State<ScanDetailScreen> {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            result.plantSpeciesLatin != null
-                ? '${result.plantCommonName} · ${result.plantSpeciesLatin}'
-                : result.plantCommonName,
-            style: textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
             'Scanned ${_formatDate(scan.scannedAt)}',
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
@@ -206,6 +197,36 @@ class _ScanDetailScreenState extends State<ScanDetailScreen> {
               ],
             ),
           ),
+          if (kDebugMode && result.debugTopPredictions != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Debug: raw top 5', style: textTheme.labelLarge),
+                  const SizedBox(height: AppSpacing.xs),
+                  ...result.debugTopPredictions!.map(
+                    (p) => Text(p, style: textTheme.bodySmall),
+                  ),
+                  if (result.debugCroppedImageBase64 != null) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      'Debug: what the classifier actually saw',
+                      style: textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    ClipRRect(
+                      borderRadius:
+                          BorderRadius.circular(AppSpacing.radiusSmall),
+                      child: Image.memory(
+                        base64Decode(result.debugCroppedImageBase64!),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: AppSpacing.md),
           Text('About this diagnosis', style: textTheme.titleMedium),
           const SizedBox(height: AppSpacing.xs),

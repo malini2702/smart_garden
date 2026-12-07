@@ -92,18 +92,12 @@ flutter:
   assets:
     - assets/tips/plant_tips.json
 
-  # Trained TFLite plant-disease model + its class label file (Phase 18 —
-  # see MODEL_INTEGRATION.md §5). labels.txt order matches the model's
-  # output tensor index order exactly (both derived from the same
-  # alphabetically-sorted `class_names` at training time) — never reorder
-  # one without the other.
-    - assets/models/plant_disease_model.tflite
-    - assets/models/labels.txt
-  # Leaf detector (YOLOv8n, single generic "leaf" localization concept —
-  # see CLAUDE.md's post-Phase-19 model-v2 Locked Decision) — crops the
-  # photo to the leaf region before it reaches the classifier above, to
-  # close the real-world background-domain-gap found via live testing.
-    - assets/models/leaf_detector.tflite
+  # Pretrained plant-disease classifier (plantulus-doctor, MIT — see
+  # MODEL_INTEGRATION.md §5). plantulus_labels.txt line order matches the
+  # model's output tensor order (generated from its classes.json) — never
+  # reorder one without the other.
+    - assets/models/plantulus_doctor_fp16.tflite
+    - assets/models/plantulus_labels.txt
 
   # Bundled locally (not fetched via google_fonts at runtime) so the app's
   # theme never depends on network access — see CLAUDE.md Locked Decisions.

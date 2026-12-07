@@ -115,6 +115,17 @@ When Phase 18 begins:
 4. Run inference off the UI thread if it's not trivially fast (e.g. via `compute()` or an isolate) — this must not jank scrolling/animations elsewhere in the app if inference happens to overlap with other activity.
 5. **Do not modify** any file under `features/result/`, `features/recommendation/`, `features/ai_loading/presentation/`, `features/my_garden/`, or `features/scan_history/` as part of this phase. If such a change feels necessary, it means the contract in this document is incomplete — update §3 first, update `MockAIService` to match, and only then implement `TFLiteAIService` against the revised contract.
 
+### Current model (2026-11-24): pretrained plantulus-doctor
+
+The self-trained classifier and leaf detector were replaced by the pretrained **plantulus-doctor** model (huggingface.co/KumarjitC/plantulus-doctor, MIT licence; credited on the in-app Licenses page via `LicenseRegistry` in `main.dart`).
+
+- **Assets:** `assets/models/plantulus_doctor_fp16.tflite` + `assets/models/plantulus_labels.txt` (54 lines, generated from the model's `class_info.json` in `classes.json` order, written as `"<Disease> (<Plant>)"` so `TFLiteLabelParser` works unchanged).
+- **Coverage:** 19 plants — Aloe, Apple, Bell Pepper, Blueberry, Cactus, Cherry, Corn (Maize), Grape, Money Plant, Orange, Peach, Potato, Raspberry, Snake Plant, Soybean, Spider Plant, Squash, Strawberry, Tomato. **No** Jackfruit, Mango, Guava, Chilli, Rice, Sugarcane, Cotton, Cauliflower or Pumpkin.
+- **Input:** `[1, 224, 224, 3]` float32, channel-last. The model's spec is: bake EXIF orientation → resize shorter side to 256 (bilinear) → centre-crop 224×224 → raw 0–255 RGB values (**do not** divide by 255; the model normalizes internally). Output: `[1, 54]` softmax. The app splits this in two (2026-11-29): `ImageStorageService` crops every stored photo to the centred `ScanFrame` square (224/256 of the shorter side, the same area the camera overlay marks), and `TFLiteAIService` takes the centre square and resizes it to 224. If the model changes, change `ScanFrame.sideFraction` with it.
+- **No leaf-detector step** — the model was trained on whole images.
+- **No "unknown" class:** the model always picks one of its 54 labels, so the 0.65 confidence threshold is the only route to "Unrecognized plant". That threshold is carried over from the previous model and has **not** been re-tuned for this one.
+- Content-bank entries for the previous model's diseases are kept so previously saved scans still resolve.
+
 ---
 
 ## 6. Dependency Injection / Swap Mechanism

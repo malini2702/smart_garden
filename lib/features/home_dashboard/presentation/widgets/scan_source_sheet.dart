@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/constants/scan_frame.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../gallery/domain/usecases/store_picked_photo.dart';
 
@@ -31,7 +32,11 @@ class _ScanSourceSheet extends StatelessWidget {
     Navigator.of(context).pop();
 
     try {
-      final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
+      final picked = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: ScanFrame.maxPickDimension,
+        maxHeight: ScanFrame.maxPickDimension,
+      );
       if (picked == null) return;
       final storedPath = await storePickedPhoto(picked.path);
       router.push(AppRoutes.preview, extra: storedPath);

@@ -88,18 +88,7 @@ class RecommendationScreen extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(result.diagnosisLabel, style: textTheme.titleLarge),
-                    Text(
-                      result.plantCommonName,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
+                child: Text(result.diagnosisLabel, style: textTheme.titleLarge),
               ),
               const SizedBox(width: AppSpacing.sm),
               AppStatusBadge(

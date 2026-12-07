@@ -6,22 +6,30 @@ import 'package:smart_garden_ai/services/ai/ai_service.dart';
 import 'package:smart_garden_ai/services/ai/tflite_diagnosis_content_bank.dart';
 import 'package:smart_garden_ai/services/ai/tflite_label_parser.dart';
 
-/// Exhaustiveness check: every one of the real model's 71 raw class labels
-/// (assets/models/labels.txt) must resolve, after parsing/canonicalization,
-/// to a real entry in *both* content banks — never a silent fallback. This
-/// is what actually verifies the large hand-written content-bank work in
-/// tflite_diagnosis_content_bank.dart and the Phase 18 additions to
-/// recommendation_local_datasource.dart didn't miss a label.
+/// Exhaustiveness check: every one of the real model's 54 raw class labels
+/// (assets/models/plantulus_labels.txt) must resolve, after
+/// parsing/canonicalization, to a real entry in *both* content banks —
+/// never a silent fallback.
 void main() {
-  final labelsFile = File('assets/models/labels.txt');
+  final labelsFile = File('assets/models/plantulus_labels.txt');
   final rawLabels = labelsFile
       .readAsLinesSync()
       .map((line) => line.trim())
       .where((line) => line.isNotEmpty)
       .toList();
 
-  test('labels.txt has the expected 71 entries', () {
-    expect(rawLabels, hasLength(71));
+  test('plantulus_labels.txt has the expected 54 entries', () {
+    expect(rawLabels, hasLength(54));
+  });
+
+  test('every raw label has a species', () {
+    for (final rawLabel in rawLabels) {
+      expect(
+        TFLiteLabelParser.parse(rawLabel).species,
+        isNotNull,
+        reason: '"$rawLabel" parsed without a species',
+      );
+    }
   });
 
   test('every raw label canonicalizes to a key in tfliteDiagnosisContentBank',

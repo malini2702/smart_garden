@@ -38,8 +38,8 @@ class TFLiteLabelParser {
 
     final spans = _topLevelParenSpans(rawLabel);
     if (spans.isEmpty) {
-      // Defensive fallback only — every real label in labels.txt has a
-      // trailing "(Species)" group.
+      // Defensive fallback only — every real model label has a trailing
+      // "(Species)" group.
       return ParsedLabel(species: null, diseaseRaw: rawLabel.trim());
     }
 
@@ -88,10 +88,16 @@ class TFLiteLabelParser {
   }
 
   /// Raw disease-name fragment (post-species-split, pre-canonicalization)
-  /// → canonical key. Built by hand from every non-healthy entry in
-  /// `assets/models/labels.txt` — see the Phase 18 Locked Decision for the
-  /// full reasoning behind each merge.
+  /// → canonical key. The first three entries map
+  /// `assets/models/plantulus_labels.txt` names onto existing keys where
+  /// they name the same disease; the rest cover the previous model's labels
+  /// (kept so previously saved scans still resolve). Unlisted names pass
+  /// through unchanged.
   static const _canonicalDiseaseTypeMap = <String, String>{
+    'Scab': 'Apple Scab',
+    'Mosaic Virus': 'Tomato Mosaic Virus',
+    'Yellow Leaf Curl Virus': 'Tomato Yellow Leaf Curl Virus',
+
     'Apple scab': 'Apple Scab',
     'Bacterial spot': 'Bacterial Spot',
     'BacterialBlights': 'Bacterial Blights',

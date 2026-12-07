@@ -26,9 +26,10 @@ class TFLiteDiagnosisContent {
 }
 
 /// Curated content bank covering every canonical disease type the real
-/// TFLite model can produce (41 diseases + Healthy + Unknown Disease — see
-/// `tflite_label_parser.dart` for how 71 raw model classes collapse to
-/// these 43 keys). Species-agnostic by design, matching
+/// TFLite model can produce, plus Unknown Disease — see
+/// `tflite_label_parser.dart` for how raw model classes collapse to these
+/// keys. Entries from the previous model are kept so previously saved scans
+/// still resolve. Species-agnostic by design, matching
 /// `RecommendationLocalDataSource`'s existing pattern — a description here
 /// is combined with the parsed species name at the call site in
 /// `TFLiteAIService`, not duplicated per species.
@@ -514,6 +515,113 @@ const tfliteDiagnosisContentBank = <String, TFLiteDiagnosisContent>{
       'Overall reduced vigor and stunted growth',
     ],
     defaultSeverity: DiagnosisSeverity.moderate,
+  ),
+  // --- plantulus-doctor model: disease types with no earlier entry.
+  'Huanglongbing (Citrus Greening)': TFLiteDiagnosisContent(
+    description:
+        'A serious bacterial disease spread by an insect vector, causing '
+        'blotchy, asymmetric yellowing and misshapen, bitter fruit. There '
+        'is no cure once a tree is infected.',
+    visualSymptoms: [
+      'Blotchy, asymmetric yellow mottling on leaves',
+      'Small, lopsided, bitter-tasting fruit',
+      'Yellow shoots ("yellow dragon" appearance)',
+    ],
+    defaultSeverity: DiagnosisSeverity.severe,
+  ),
+  'Leaf Spot': TFLiteDiagnosisContent(
+    description:
+        'A fungal or bacterial infection producing scattered spots on the '
+        'leaves. Usually manageable if caught early and kept dry.',
+    visualSymptoms: [
+      'Small brown, tan, or dark spots on leaf surfaces',
+      'Spots may have a yellow halo or darker border',
+      'Spots can enlarge and merge in humid conditions',
+    ],
+    defaultSeverity: DiagnosisSeverity.mild,
+  ),
+  'Sunburn': TFLiteDiagnosisContent(
+    description:
+        'Leaf damage caused by too much direct, intense sunlight — common '
+        'when a plant is moved suddenly from shade into strong sun. Not an '
+        'infection and not contagious.',
+    visualSymptoms: [
+      'Bleached, white, or reddish-brown patches on sun-facing leaves',
+      'Dry, papery or crispy damaged areas',
+      'Damage concentrated on the most exposed side of the plant',
+    ],
+    defaultSeverity: DiagnosisSeverity.mild,
+  ),
+  'Dactylopius Opuntia (Cochineal)': TFLiteDiagnosisContent(
+    description:
+        'An infestation of cochineal scale insects, which feed on cactus '
+        'sap and hide under a protective white, waxy, cotton-like coating. '
+        'Heavy infestations weaken and can eventually kill the plant.',
+    visualSymptoms: [
+      'White, fluffy, cotton-like clusters on pads or stems',
+      'Red/purple liquid when a cluster is crushed',
+      'Yellowing or shrivelling of heavily infested pads',
+    ],
+    defaultSeverity: DiagnosisSeverity.moderate,
+  ),
+  'Bacterial Wilt Disease': TFLiteDiagnosisContent(
+    description:
+        'A bacterial infection that blocks the plant\'s water-conducting '
+        'tissue, causing leaves to wilt even when the soil is moist. It '
+        'spreads easily and is difficult to cure once established.',
+    visualSymptoms: [
+      'Wilting or drooping leaves despite adequate watering',
+      'Yellowing that progresses to brown, dead tissue',
+      'Dark, water-soaked areas on stems or leaf veins',
+    ],
+    defaultSeverity: DiagnosisSeverity.severe,
+  ),
+  'Manganese Toxicity': TFLiteDiagnosisContent(
+    description:
+        'A nutrient problem caused by too much manganese being taken up '
+        'by the roots — often linked to very acidic soil, waterlogging, or '
+        'over-fertilizing. Not an infection and not contagious.',
+    visualSymptoms: [
+      'Small dark brown or black specks on older leaves',
+      'Yellowing between leaf veins',
+      'Crinkled or distorted new growth',
+    ],
+    defaultSeverity: DiagnosisSeverity.moderate,
+  ),
+  'Fungal Leaf Spot': TFLiteDiagnosisContent(
+    description:
+        'A fungal infection producing spots on the leaves, encouraged by '
+        'wet foliage, high humidity, and poor airflow.',
+    visualSymptoms: [
+      'Brown or tan spots, often with a yellow halo',
+      'Spots may develop dark centres or rings',
+      'Affected leaves may yellow and drop early',
+    ],
+    defaultSeverity: DiagnosisSeverity.mild,
+  ),
+  'Leaf Withering': TFLiteDiagnosisContent(
+    description:
+        'Leaves are drying out, softening, or shrivelling — most often a '
+        'sign of watering problems (too much or too little), root damage, '
+        'or prolonged temperature stress.',
+    visualSymptoms: [
+      'Leaves curling, wrinkling, or losing firmness',
+      'Yellow or brown drying from the tips or edges',
+      'Leaves drooping or collapsing at the base',
+    ],
+    defaultSeverity: DiagnosisSeverity.moderate,
+  ),
+  'Leaf Tip Necrosis': TFLiteDiagnosisContent(
+    description:
+        'The tips of the leaves are browning and dying back — commonly '
+        'caused by fluoride or salt build-up from tap water and fertilizer, '
+        'low humidity, or inconsistent watering. Usually cosmetic.',
+    visualSymptoms: [
+      'Brown, dry, crispy leaf tips',
+      'A yellow band between the brown tip and healthy tissue',
+      'Damage spreading slowly back along the leaf',
+    ],
+    defaultSeverity: DiagnosisSeverity.mild,
   ),
   'Unknown Disease': TFLiteDiagnosisContent(
     description:

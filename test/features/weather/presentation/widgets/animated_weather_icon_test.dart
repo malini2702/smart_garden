@@ -22,6 +22,19 @@ void main() {
     });
   }
 
+  testWidgets('shows a moon instead of the sun at night', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: AnimatedWeatherIcon(condition: WeatherCondition.clear, isNight: true),
+        ),
+      ),
+    );
+
+    expect(find.byIcon(Icons.nightlight_round), findsOneWidget);
+    expect(find.byIcon(Icons.wb_sunny), findsNothing);
+  });
+
   testWidgets('disposes cleanly when removed mid-animation', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(

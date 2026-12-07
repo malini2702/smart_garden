@@ -13,6 +13,7 @@ class CurrentWeather {
     required this.description,
     required this.humidityPercent,
     required this.observedAt,
+    this.isNight = false,
   });
 
   final String locationName;
@@ -23,4 +24,8 @@ class CurrentWeather {
   final String description;
   final int humidityPercent;
   final DateTime observedAt;
+
+  /// Whether the sun is down at [locationName] — lets the icon show a moon
+  /// instead of a sun after dark.
+  final bool isNight;
 }

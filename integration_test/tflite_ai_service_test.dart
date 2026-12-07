@@ -29,8 +29,8 @@ void main() {
       ready,
       isTrue,
       reason: 'Interpreter failed to load — check assets/models/ '
-          'registration in pubspec.yaml and that the .tflite/labels.txt '
-          'files are present.',
+          'registration in pubspec.yaml and that the .tflite and '
+          'plantulus_labels.txt files are present.',
     );
   });
 

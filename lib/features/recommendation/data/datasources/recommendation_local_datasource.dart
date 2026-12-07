@@ -593,6 +593,126 @@ class RecommendationLocalDataSource {
         'Use disease-free planting material for the next crop.',
       ],
     ),
+
+    // --- plantulus-doctor model: disease types with no earlier entry
+    // (same keys as tflite_diagnosis_content_bank.dart).
+    'Huanglongbing (Citrus Greening)': _RecommendationContent(
+      wateringAdvice:
+          'Maintain consistent watering to reduce stress — there is no '
+          'watering change that treats this disease.',
+      lightAdvice: 'Keep the tree in its current light.',
+      treatmentSteps: [
+        'There is no cure — focus on controlling the Asian citrus psyllid '
+            'insect that spreads it.',
+        'Remove and destroy severely affected trees to protect '
+            'neighboring citrus.',
+        'Consult a local agricultural extension service for regional '
+            'management guidance.',
+      ],
+    ),
+    'Leaf Spot': _RecommendationContent(
+      wateringAdvice:
+          'Water at the soil line and keep leaves dry; let the topsoil '
+          'dry slightly between waterings.',
+      lightAdvice: 'Improve airflow around the plant so leaves dry quickly.',
+      treatmentSteps: [
+        'Remove and discard spotted leaves.',
+        'Avoid misting or splashing water onto the foliage.',
+        'Apply a copper-based or general fungicide if spots keep spreading.',
+      ],
+    ),
+    'Sunburn': _RecommendationContent(
+      wateringAdvice:
+          'Keep to a normal watering routine — overwatering will not '
+          'repair sun-damaged tissue.',
+      lightAdvice:
+          'Move the plant to bright, indirect light or provide afternoon '
+          'shade. Reintroduce stronger sun gradually over 1–2 weeks.',
+      treatmentSteps: [
+        'Damaged patches will not turn green again; trim them only if '
+            'they look unsightly.',
+        'Watch new growth — it should come in healthy once light is '
+            'corrected.',
+      ],
+    ),
+    'Dactylopius Opuntia (Cochineal)': _RecommendationContent(
+      wateringAdvice: "No change needed — this isn't a moisture issue.",
+      lightAdvice: 'Keep the cactus in its current bright light.',
+      treatmentSteps: [
+        'Blast the white clusters off with a strong jet of water, or wipe '
+            'them away with a cloth or soft brush.',
+        'Spray remaining insects with insecticidal soap or neem oil, '
+            'repeating weekly until gone.',
+        'Remove and dispose of heavily infested pads.',
+      ],
+    ),
+    'Bacterial Wilt Disease': _RecommendationContent(
+      wateringAdvice:
+          "Watering more won't help — the plant's water flow is blocked "
+          'internally. Avoid overwatering, which favours the bacteria.',
+      lightAdvice: 'Keep the plant in its current light.',
+      treatmentSteps: [
+        'Isolate the plant from your other plants immediately.',
+        'Cut away affected stems with sterilised scissors; take cuttings '
+            'only from clearly healthy growth.',
+        'If most of the plant is affected, discard it and its soil, and '
+            'disinfect the pot.',
+      ],
+    ),
+    'Manganese Toxicity': _RecommendationContent(
+      wateringAdvice:
+          'Let the soil drain properly — waterlogged soil increases '
+          'manganese uptake. Water only when the top inch is dry.',
+      lightAdvice: 'Keep the plant in its current light.',
+      treatmentSteps: [
+        'Stop fertilizing for now, and flush the soil with plenty of '
+            'clean water to wash out excess minerals.',
+        'Repot into fresh, well-draining potting mix if the problem '
+            'persists.',
+        'Use a balanced fertilizer at half strength once new growth looks '
+            'healthy.',
+      ],
+    ),
+    'Fungal Leaf Spot': _RecommendationContent(
+      wateringAdvice:
+          'Water at the base, never over the leaves, and let the topsoil '
+          'dry between waterings.',
+      lightAdvice:
+          'Give the plant brighter indirect light and better airflow.',
+      treatmentSteps: [
+        'Remove and discard the affected leaves.',
+        'Avoid misting the plant while it recovers.',
+        'Apply a general fungicide if new spots keep appearing.',
+      ],
+    ),
+    'Leaf Withering': _RecommendationContent(
+      wateringAdvice:
+          'Check the soil: if soggy, let it dry out before watering again; '
+          'if bone-dry, water thoroughly and then keep a steady routine.',
+      lightAdvice:
+          'Keep the plant away from heaters, cold drafts, and harsh direct '
+          'sun while it recovers.',
+      treatmentSteps: [
+        'Check the roots — trim any soft, dark, mushy roots and repot in '
+            'fresh, well-draining soil.',
+        'Remove leaves that have fully collapsed.',
+        'Recheck in 1–2 weeks to confirm new growth is firm.',
+      ],
+    ),
+    'Leaf Tip Necrosis': _RecommendationContent(
+      wateringAdvice:
+          'Water with filtered, distilled, or rain water if possible, and '
+          'keep the soil evenly moist rather than letting it dry out fully.',
+      lightAdvice:
+          'Keep in bright, indirect light, and raise humidity if the air '
+          'is very dry.',
+      treatmentSteps: [
+        'Trim the brown tips with clean scissors, following the leaf\'s '
+            'natural shape.',
+        'Flush the soil occasionally to wash out salt build-up.',
+        'Cut back on fertilizer.',
+      ],
+    ),
   };
 
   static const _fallback = _RecommendationContent(

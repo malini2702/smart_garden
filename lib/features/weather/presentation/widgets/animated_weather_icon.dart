@@ -15,11 +15,13 @@ class AnimatedWeatherIcon extends StatefulWidget {
   const AnimatedWeatherIcon({
     super.key,
     required this.condition,
+    this.isNight = false,
     this.size = 40,
     this.color,
   });
 
   final WeatherCondition condition;
+  final bool isNight;
   final double size;
   final Color? color;
 
@@ -56,6 +58,10 @@ class _AnimatedWeatherIconState extends State<AnimatedWeatherIcon>
 
   Widget _iconFor(WeatherCondition condition, double t, Color color) {
     switch (condition) {
+      case WeatherCondition.clear when widget.isNight:
+        return _sway(t, Icon(Icons.nightlight_round, size: widget.size, color: color));
+      case WeatherCondition.clouds when widget.isNight:
+        return _drift(t, Icon(Icons.nights_stay, size: widget.size, color: color));
       case WeatherCondition.clear:
         return Transform.rotate(
           angle: t * 2 * math.pi,
@@ -89,6 +95,12 @@ class _AnimatedWeatherIconState extends State<AnimatedWeatherIcon>
   Widget _drift(double t, Widget child) {
     final dx = math.sin(t * 2 * math.pi) * (widget.size * 0.08);
     return Transform.translate(offset: Offset(dx, 0), child: child);
+  }
+
+  /// A gentle rock rather than the sun's full rotation, which would look odd
+  /// on a crescent.
+  Widget _sway(double t, Widget child) {
+    return Transform.rotate(angle: math.sin(t * 2 * math.pi) * 0.15, child: child);
   }
 
   /// Two quick flashes per loop rather than a constant flicker.

@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -78,7 +81,7 @@ class _ResultScreenState extends State<ResultScreen> {
   String get _speechText {
     final result = widget.result;
     final buffer = StringBuffer()
-      ..write('${result.diagnosisLabel} for your ${result.plantCommonName}. ')
+      ..write('${result.diagnosisLabel}. ')
       ..write('Confidence: ${(result.confidence * 100).round()} percent. ')
       ..write(result.description);
     if (result.visualSymptoms.isNotEmpty) {
@@ -147,16 +150,6 @@ class _ResultScreenState extends State<ResultScreen> {
               AppStatusBadge(status: _healthStatus),
             ],
           ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            result.plantSpeciesLatin != null
-                ? '${result.plantCommonName} · ${result.plantSpeciesLatin}'
-                : result.plantCommonName,
-            style: textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
           const SizedBox(height: AppSpacing.lg),
           AppCard(
             child: Column(
@@ -187,6 +180,36 @@ class _ResultScreenState extends State<ResultScreen> {
               ],
             ),
           ),
+          if (kDebugMode && result.debugTopPredictions != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Debug: raw top 5', style: textTheme.labelLarge),
+                  const SizedBox(height: AppSpacing.xs),
+                  ...result.debugTopPredictions!.map(
+                    (p) => Text(p, style: textTheme.bodySmall),
+                  ),
+                  if (result.debugCroppedImageBase64 != null) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      'Debug: what the classifier actually saw',
+                      style: textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    ClipRRect(
+                      borderRadius:
+                          BorderRadius.circular(AppSpacing.radiusSmall),
+                      child: Image.memory(
+                        base64Decode(result.debugCroppedImageBase64!),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: AppSpacing.md),
           ReadAloudControls(text: _speechText),
           const SizedBox(height: AppSpacing.md),

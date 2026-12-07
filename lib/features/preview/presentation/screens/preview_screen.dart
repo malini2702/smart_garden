@@ -22,14 +22,30 @@ class PreviewScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // The stored photo is already the square the model analyses
+            // (ScanFrame), so show all of it rather than cover-cropping it.
             Expanded(
-              child: Hero(
-                tag: imagePath,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusMedium),
-                  child: SafeFileImage(path: imagePath),
+              child: Center(
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: Hero(
+                    tag: imagePath,
+                    child: ClipRRect(
+                      borderRadius:
+                          BorderRadius.circular(AppSpacing.radiusMedium),
+                      child: SafeFileImage(path: imagePath),
+                    ),
+                  ),
                 ),
               ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              'This is the area that will be analysed.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
             ),
             const SizedBox(height: AppSpacing.md),
             Row(

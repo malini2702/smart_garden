@@ -20,15 +20,15 @@ String _formatTemperature(double celsius, TemperatureUnit unit) {
 }
 
 String _messageFor(WeatherDegradedReason reason) => switch (reason) {
-      WeatherDegradedReason.permissionDenied =>
-        'Location access is needed to show local weather.',
-      WeatherDegradedReason.permissionDeniedForever =>
-        "Location access is off. Enable it in your device Settings to see local weather.",
-      WeatherDegradedReason.serviceDisabled =>
-        'Turn on location services to see local weather.',
-      WeatherDegradedReason.network => "Couldn't reach the weather service.",
-      WeatherDegradedReason.notConfigured => "Weather isn't set up yet.",
-    };
+  WeatherDegradedReason.permissionDenied =>
+    'Location access is needed to show local weather.',
+  WeatherDegradedReason.permissionDeniedForever =>
+    "Location access is off. Enable it in your device Settings to see local weather.",
+  WeatherDegradedReason.serviceDisabled =>
+    'Turn on location services to see local weather.',
+  WeatherDegradedReason.network => "Couldn't reach the weather service.",
+  WeatherDegradedReason.notConfigured => "Weather isn't set up yet.",
+};
 
 /// Home Dashboard's weather card — replaces the Phase 3 static placeholder
 /// per ROADMAP.md Phase 11. Renders one of three states from
@@ -56,7 +56,10 @@ class WeatherCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<WeatherProvider>();
-    final temperatureUnit = context.watch<SettingsProvider>().settings.temperatureUnit;
+    final temperatureUnit = context
+        .watch<SettingsProvider>()
+        .settings
+        .temperatureUnit;
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -83,7 +86,11 @@ class WeatherCard extends StatelessWidget {
         onTap: () => _handleAction(context),
         child: Row(
           children: [
-            Icon(Icons.cloud_off_outlined, size: 40, color: colorScheme.onSurfaceVariant),
+            Icon(
+              Icons.cloud_off_outlined,
+              size: 40,
+              color: colorScheme.onSurfaceVariant,
+            ),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
@@ -100,13 +107,20 @@ class WeatherCard extends StatelessWidget {
 
     final current = snapshot.current;
     return AppCard(
-      onTap: provider.degradedReason != null ? () => _handleAction(context) : null,
+      onTap: provider.degradedReason != null
+          ? () => _handleAction(context)
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              AnimatedWeatherIcon(condition: current.condition, size: 40, color: colorScheme.primary),
+              AnimatedWeatherIcon(
+                condition: current.condition,
+                isNight: current.isNight,
+                size: 40,
+                color: colorScheme.primary,
+              ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -132,7 +146,11 @@ class WeatherCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
-                Icon(Icons.cloud_off_outlined, size: 16, color: colorScheme.onSurfaceVariant),
+                Icon(
+                  Icons.cloud_off_outlined,
+                  size: 16,
+                  color: colorScheme.onSurfaceVariant,
+                ),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: Text(
